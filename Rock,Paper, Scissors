@@ -1,0 +1,42 @@
+import random 
+
+menu =  ['Rock', 'Paper', 'Scissors']
+def get_user_choice():
+     while True:
+        user_input = str(input('Rock, Paper, Scissors??? Enter r/p/s')).lower()
+        if user_input == 'r':
+             return 'Rock'
+        elif user_input == 'p':
+            return 'Paper'
+        elif user_input == 's':
+            return 'Scissors'
+        
+        else:
+            print("Invalid input! Please type r, p, or s.")
+        
+        continue  
+   
+
+
+def determine_winner(user_choice, comp_choice):
+    if user_choice == comp_choice:
+        print(f' you chose {user_choice} , and computer chose {comp_choice}: it is a TIE')
+        
+    elif  (user_choice =='Rock' and comp_choice == 'Scissors') or \
+          (user_choice == 'Scissors' and comp_choice == 'Paper') or \
+          (user_choice == 'Paper' and comp_choice == 'Rock'):
+        print(f'user with {user_choice} beats cpmputer with {comp_choice}')
+    else:
+         print(f'computer with {comp_choice} won')
+        
+
+    
+def play_game():
+    while True:
+         user_selection = get_user_choice()
+         comp_choice = random.choice(menu)
+         determine_winner(user_selection, comp_choice)
+         play_again = input('Play again? y/n:').lower()
+         if play_again == 'n':
+             print('game over')
+             break 
