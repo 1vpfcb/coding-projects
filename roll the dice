@@ -1,0 +1,10 @@
+import random
+def roll_the_dice():
+    while True:
+        user_input=input('Roll the dice').lower()
+        if user_input == 'yes' or user_input == 'y':
+            rolls = [random.randint(1,6) for _ in range(2)]
+            print(rolls)
+        else:
+            print('game over')
+            break
